@@ -2,9 +2,9 @@
 import "dotenv/config";
 import express from "express";
 
-const app = express();
+export const app = express();
 
-function toSnippet(text, max = 200) {
+export function toSnippet(text, max = 200) {
     if (!text) return "";
     const clean = text
         .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
@@ -15,7 +15,7 @@ function toSnippet(text, max = 200) {
     return clean.length > max ? clean.slice(0, max).trimEnd() + "…" : clean;
 }
 
-function toSearchResult(item, index) {
+export function toSearchResult(item, index) {
     return {
         position: item.position ?? index + 1,
         title: toSnippet(item.title, 120) || "without title",
@@ -51,7 +51,5 @@ app.get("/api/search", async (req, res) => {
         res.status(500).json({ items: [], error: "Internal error" });
     }
 });
-
-app.listen(3000, () => console.log("http://localhost:3000"));
 
 // server.js
